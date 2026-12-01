@@ -56,11 +56,8 @@ h1 { margin: 18px 0 23px; font-size: clamp(45px, 6.1vw, 92px); font-weight: 790;
 .jump { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; border-bottom: 1px solid var(--ink); font-size: 13px; font-weight: 650; }
 .jump span { color: var(--red); font-size: 18px; }
 .hero .jump { margin-top: 21px; }
-.postcard { position: relative; border: 1px solid var(--line); padding: 9px; background: #fffdf6; }
+.postcard { border: 1px solid var(--line); padding: 9px; background: #fffdf6; }
 .postcard > img { width: 100%; }
-.postmark { position: absolute; bottom: 7%; right: 6%; width: clamp(60px, 8vw, 112px); aspect-ratio: 1; display: grid; place-content: center; gap: 3px; border-radius: 50%; border: 1px solid var(--paper); outline: 1px dashed var(--paper); outline-offset: -5px; background: #142925; color: var(--paper); text-align: center; transform: rotate(-11deg); }
-.postmark span { font-size: clamp(6px, .7vw, 10px); letter-spacing: .06em; }
-.postmark strong { font: 720 clamp(18px, 3vw, 39px)/1 var(--display); }
 figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 11px; }
 figcaption span:last-child { white-space: nowrap; }
 
@@ -85,25 +82,18 @@ h2 { font-size: clamp(29px, 4vw, 58px); font-weight: 680; letter-spacing: -.04em
 .chapter-copy { min-width: 0; max-width: 72ch; }
 .chapter-copy > p + p { margin-top: 12px; }
 .chapter .kicker::before { background: var(--series-color); }
-#beginnings { --series-color: #8a582c; align-items: start; }
+#beginnings { --series-color: #8a582c; grid-template-columns: minmax(0, 1fr); align-items: start; }
 #craft { --series-color: #174875; }
 #horizon { --series-color: #2e5749; }
 .chapter:has(.postcard-grid) { grid-template-columns: minmax(0, 1fr); gap: 34px; }
 .postcard-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
-.art-slot {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 3 / 2;
-  background: #ede9de;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 13px;
-}
-#place .art-slot { background: #f0dfd7; }
 .item-caption { display: block; font-size: 15px; line-height: 1.55; }
 .item-caption h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.35; }
 .item-caption p + p { margin-top: 8px; }
-.pending-caption { color: var(--muted); font-size: 13px; }
+.chapter-copy .chapter-deck { font-weight: 650; }
+.item-caption .card-style { color: var(--muted); font-weight: 600; }
+.postcard-grid .art-link { display: grid; place-items: center; aspect-ratio: 1820 / 1312; background: #ede9de; }
+.postcard-grid .art-link img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: contain; }
 .art-link { position: relative; display: block; }
 .art-link img { width: 100%; }
 .zoom { position: absolute; right: 9px; bottom: 9px; display: grid; place-items: center; background: var(--paper); color: var(--ink); width: 44px; height: 44px; font-size: 25px; line-height: 1; }
@@ -114,7 +104,7 @@ h2 { font-size: clamp(29px, 4vw, 58px); font-weight: 680; letter-spacing: -.04em
 :root:has(.viewer[open]) { overflow: hidden; }
 .viewer { max-width: calc(100% - 24px); max-height: calc(100% - 24px); border: 0; padding: 12px; padding-top: 56px; background: var(--paper); color: var(--ink); }
 .viewer::backdrop { background: rgb(16 22 18 / .86); }
-.viewer img { width: auto; max-width: min(calc(100vw - 48px), 1100px); max-height: 74dvh; object-fit: contain; }
+.viewer img { width: auto; max-width: calc(100vw - 48px); max-height: 74dvh; object-fit: contain; }
 .viewer figcaption { display: block; font-size: 13px; }
 .viewer-close { position: absolute; top: 5px; right: 8px; width: 44px; height: 44px; background: transparent; border: 0; color: inherit; font: 28px/1 var(--body); cursor: pointer; }
 
@@ -131,9 +121,6 @@ h2 { font-size: clamp(29px, 4vw, 58px); font-weight: 680; letter-spacing: -.04em
   h1 { font-size: clamp(44px, 10.65vw, 76px); margin: 14px 0 14px; }
   .hero .jump { margin-top: 10px; }
   .postcard { padding: 6px; }
-  .postmark { width: clamp(60px, 15vw, 92px); }
-  .postmark span { font-size: clamp(6px, 1.5vw, 9px); }
-  .postmark strong { font-size: clamp(20px, 5vw, 34px); }
   .series-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .series-index a { min-height: 68px; padding: 10px 12px; }
   .series-index a:nth-child(odd) { border-left: 0; padding-left: 0; }
@@ -146,7 +133,7 @@ h2 { font-size: clamp(29px, 4vw, 58px); font-weight: 680; letter-spacing: -.04em
 }
 
 @media (max-width: 480px) {
-  #craft .postcard-grid { grid-template-columns: 1fr; }
+  #craft .postcard-grid, #horizon .postcard-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
