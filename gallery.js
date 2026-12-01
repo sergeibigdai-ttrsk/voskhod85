@@ -12,7 +12,9 @@ if (typeof viewer.showModal === 'function') {
       opener = link;
       fullImage.src = link.href;
       fullImage.alt = link.querySelector('img').alt;
-      caption.textContent = link.closest('figure').querySelector('figcaption span').textContent.trim();
+      const figure = link.closest('figure');
+      const title = figure.querySelector('figcaption h3, figcaption .label, figcaption > span');
+      caption.textContent = title?.textContent.trim() || fullImage.alt;
       viewer.showModal();
       event.preventDefault();
     });
